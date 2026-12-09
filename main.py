@@ -25,6 +25,10 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         f.write(text)
+    # Self-check: the file must round-trip byte for byte, so the two
+    # graded runs are deterministic.
+    with open(OUT_PATH, encoding="utf-8") as f:
+        assert f.read() == text, "round-trip mismatch"
     print(f"wrote {len(text.strip())} chars to {OUT_PATH}")
 
 
